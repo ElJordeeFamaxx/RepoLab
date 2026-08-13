@@ -2,30 +2,34 @@ public class Batalla {
 
     private Entrenador entrenador1;
     private Entrenador entrenador2;
+
     private int rondaActual;
 
     private int efectoSiguiente1;
     private int efectoSiguiente2;
 
-    public Batalla(Entrenador entrenador1, Entrenador entrenador2) {
+    public Batalla(Entrenador entrenador1,
+            Entrenador entrenador2) {
 
         this.entrenador1 = entrenador1;
         this.entrenador2 = entrenador2;
 
-        rondaActual = 1;
+        this.rondaActual = 1;
 
-        efectoSiguiente1 = 0;
-        efectoSiguiente2 = 0;
+        this.efectoSiguiente1 = 0;
+        this.efectoSiguiente2 = 0;
     }
 
-    public int calcularAtaqueTotal(Digimon atacante,
+    public int calcularAtaqueTotal(
+            Digimon atacante,
             Digimon enemigo) {
 
         return atacante.getAtaque()
                 + atacante.calcularEfectoTipo(enemigo);
     }
 
-    public int aplicarEfectoAnterior(int entrenador,
+    public int aplicarEfectoAnterior(
+            int entrenador,
             int ataqueTotal) {
 
         if (entrenador == 1) {
@@ -42,7 +46,8 @@ public class Batalla {
         return ataqueTotal;
     }
 
-    public int usarDigievolucion(Digimon digimon,
+    public int usarDigievolucion(
+            Digimon digimon,
             int entrenador,
             int ataqueTotal) {
 
@@ -50,7 +55,6 @@ public class Batalla {
 
         int valor = digi.getValorEfecto();
 
-        // AUMENTAR ATAQUE
         if (digi.getEfecto() == TipoEfecto.AUMENTAR_ATAQUE) {
 
             ataqueTotal += valor;
@@ -62,7 +66,6 @@ public class Batalla {
             }
         }
 
-        // AUMENTAR DEFENSA
         if (digi.getEfecto() == TipoEfecto.AUMENTAR_DEFENSA) {
 
             ataqueTotal += valor;
@@ -77,17 +80,20 @@ public class Batalla {
         return ataqueTotal;
     }
 
-    public int aplicarDanoEnemigo(Digimon digimon,
+    public int aplicarDanoEnemigo(
+            Digimon digimon,
             int ataqueEnemigo) {
 
-        int valor = digimon.getDigievolucion().getValorEfecto();
+        int valor = digimon.getDigievolucion()
+                .getValorEfecto();
 
         ataqueEnemigo -= valor;
 
         return ataqueEnemigo;
     }
 
-    public int determinarGanadorRonda(int ataque1,
+    public int determinarGanadorRonda(
+            int ataque1,
             int ataque2) {
 
         if (ataque1 > ataque2) {
